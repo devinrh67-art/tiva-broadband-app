@@ -246,8 +246,7 @@ export default function App() {
   };
 
   // --- LOGIN HANDLER ---
-  const handleLogin = (e) => {
-  const handleLogin = (e) => {
+    const handleLogin = (e) => {
     e.preventDefault();
     const matchedUser = staff.find(u => u.username === loginForm.username && u.password === loginForm.password);
     
@@ -256,6 +255,24 @@ export default function App() {
         triggerNotification('Akun Anda dinonaktifkan! Hubungi Administrator utama.');
         return;
       }
+      setCurrentUser(matchedUser);
+      setIsLoggedIn(true);
+      
+      const newLogs = [
+        { 
+          id: Date.now(), 
+          time: 'Baru saja', 
+          text: 'Staff ' + matchedUser.name + ' (' + matchedUser.role + ') berhasil login masuk ke panel.' 
+        }, 
+        ...logs
+      ];
+      setLogs(newLogs);
+      triggerNotification('Selamat datang kembali, ' + matchedUser.name + '!');
+    } else {
+      triggerNotification('Username atau password salah!');
+    }
+  };
+
       setCurrentUser(matchedUser);
       setIsLoggedIn(true);
       
