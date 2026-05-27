@@ -247,6 +247,7 @@ export default function App() {
 
   // --- LOGIN HANDLER ---
   const handleLogin = (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     const matchedUser = staff.find(u => u.username === loginForm.username && u.password === loginForm.password);
     
@@ -258,7 +259,14 @@ export default function App() {
       setCurrentUser(matchedUser);
       setIsLoggedIn(true);
       
-      const newLogs = [{ id: Date.now(), time: 'Baru saja', text: `Staff ${matchedUser.name} (${matchedUser.role}) berhasil login masuk ke panel.` }, ...logs];
+      const newLogs = [
+        { 
+          id: Date.now(), 
+          time: 'Baru saja', 
+          text: `Staff ${matchedUser.name} (${matchedUser.role}) berhasil login masuk ke panel.` 
+        }, 
+        ...logs
+      ];
       setLogs(newLogs);
       triggerNotification(`Selamat datang kembali, ${matchedUser.name}!`);
     } else {
@@ -266,8 +274,6 @@ export default function App() {
     }
   };
 
-  const handleLogout = () => {
-    // Bersihkan sesi aktif tanpa mereset database utama di localStorage
     setIsLoggedIn(false);
     setCurrentUser(null);
     setLoginForm({ username: '', password: '' });
